@@ -1,0 +1,11 @@
+{
+  "fundraising": {
+    "enabled": false,
+    "title": "Building Fund 2026",
+    "goal": 50000,
+    "raised": 18750,
+    "description": "Help us renovate and expand our sanctuary to accommodate our growing congregation. Every gift, large or small, brings us closer to the goal.",
+    "endDate": "2026-12-31"
+  },
+  "announcements": []
+}

@@ -1,0 +1,8 @@
+{
+  "/page": "app/page.js",
+  "/ministries/page": "app/ministries/page.js",
+  "/contact/page": "app/contact/page.js",
+  "/api/settings/route": "app/api/settings/route.js",
+  "/giving/page": "app/giving/page.js",
+  "/ministries/bible-study/page": "app/ministries/bible-study/page.js"
+}

@@ -1,0 +1,25 @@
+{
+  // Silence VS Code's built-in CSS linter — it doesn't understand Tailwind's
+  // @tailwind, @apply, @layer, @config directives. The Tailwind CSS IntelliSense
+  // extension handles validation instead.
+  "css.validate": false,
+  "scss.validate": false,
+  "less.validate": false,
+
+  // Tell the CSS language features to use PostCSS so @apply is recognised
+  "css.customData": [],
+
+  // Use the workspace TypeScript version (project's node_modules) not VS Code's built-in
+  "typescript.tsdk": "node_modules/typescript/lib",
+
+  // Recommended: enable Tailwind IntelliSense for CSS/HTML/JSX files
+  "tailwindCSS.includeLanguages": {
+    "typescript": "javascript",
+    "typescriptreact": "javascript"
+  },
+
+  // Suppress "Unknown at rule" warnings for @tailwind / @apply / @layer
+  "editor.quickSuggestions": {
+    "strings": "on"
+  }
+}

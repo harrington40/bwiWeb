@@ -1,0 +1,22 @@
+{
+  "name": "whatapp-translator",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/backend",
+    "apps/mobile"
+  ],
+  "scripts": {
+    "backend": "yarn workspace @whatapp-translator/backend dev",
+    "mobile": "yarn workspace @whatapp-translator/mobile start",
+    "backend:build": "yarn workspace @whatapp-translator/backend build",
+    "install:all": "yarn install"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "yarn": ">=1.22.0"
+  },
+  "dependencies": {
+    "react-native-web": "^0.19.13"
+  }
+}

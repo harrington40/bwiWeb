@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo Limiter Test Page</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .test-container {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        
+        h1 {
+            color: #2563eb;
+            margin-bottom: 1rem;
+            font-size: 2.5rem;
+        }
+        
+        .status {
+            background: #f0f9ff;
+            border-left: 4px solid #2563eb;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 8px;
+        }
+        
+        .status h2 {
+            color: #1e40af;
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+        }
+        
+        .timer {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #2563eb;
+            text-align: center;
+            margin: 2rem 0;
+            font-variant-numeric: tabular-nums;
+        }
+        
+        .instructions {
+            background: #ecfdf5;
+            border-left: 4px solid #10b981;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 8px;
+        }
+        
+        .instructions h3 {
+            color: #065f46;
+            margin-bottom: 1rem;
+        }
+        
+        .instructions ol {
+            margin-left: 1.5rem;
+            color: #047857;
+        }
+        
+        .instructions li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .console-output {
+            background: #1e293b;
+            color: #fff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.875rem;
+            margin: 2rem 0;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .console-output .log {
+            margin-bottom: 0.5rem;
+            line-height: 1.5;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            flex: 1;
+            min-width: 200px;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-reset {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+        }
+        
+        .btn-reset:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+        }
+        
+        .btn-check {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+        }
+        
+        .btn-check:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+        
+        .btn-grant {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: white;
+        }
+        
+        .btn-grant:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+        }
+        
+        .info-box {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+            color: #92400e;
+        }
+        
+        .success-box {
+            background: #d1fae5;
+            border-left: 4px solid #10b981;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+            color: #065f46;
+        }
+        
+        .error-box {
+            background: #fee2e2;
+            border-left: 4px solid #ef4444;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+            color: #991b1b;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1><i class="fas fa-flask"></i> Demo Limiter Test Page</h1>
+        
+        <div class="status">
+            <h2><i class="fas fa-info-circle"></i> Test Status</h2>
+            <p>This page will help you test the demo limiter functionality.</p>
+            <p><strong>Modal should appear in:</strong></p>
+            <div class="timer" id="countdown">5</div>
+        </div>
+        
+        <div class="instructions">
+            <h3><i class="fas fa-list-check"></i> What to Expect:</h3>
+            <ol>
+                <li><strong>Wait 5 seconds</strong> - A modal should automatically appear</li>
+                <li><strong>Check browser console</strong> (F12) - You should see log messages</li>
+                <li><strong>Test email form</strong> - Enter any email to unlock</li>
+                <li><strong>Refresh page</strong> - Modal should NOT appear (access granted)</li>
+                <li><strong>Use "Reset Access" button</strong> - To test again</li>
+            </ol>
+        </div>
+        
+        <div class="info-box">
+            <strong><i class="fas fa-lightbulb"></i> Tip:</strong> Open your browser's Developer Console (press F12, then click "Console" tab) to see detailed logging.
+        </div>
+        
+        <div class="buttons">
+            <button class="btn-reset" onclick="resetAccess()">
+                <i class="fas fa-rotate-right"></i> Reset Access
+            </button>
+            <button class="btn-check" onclick="checkAccess()">
+                <i class="fas fa-shield-check"></i> Check Access Status
+            </button>
+            <button class="btn-grant" onclick="grantAccess()">
+                <i class="fas fa-crown"></i> Grant Paid Access
+            </button>
+        </div>
+        
+        <div id="result-box"></div>
+    </div>
+
+    <script src="js/demo-limiter.js"></script>
+    <script>
+        // Countdown timer
+        let timeLeft = 5;
+        const countdownEl = document.getElementById('countdown');
+        const resultBox = document.getElementById('result-box');
+        
+        const interval = setInterval(() => {
+            timeLeft--;
+            countdownEl.textContent = timeLeft;
+            
+            if (timeLeft <= 0) {
+                clearInterval(interval);
+                countdownEl.textContent = 'NOW!';
+                countdownEl.style.color = '#ef4444';
+            }
+        }, 1000);
+        
+        // Helper functions
+        function resetAccess() {
+            if (typeof CardioMobileDemo !== 'undefined') {
+                CardioMobileDemo.resetAccess();
+                showResult('Access reset! Refresh the page to test again.', 'info');
+                console.log('🔄 Access reset via test button');
+            } else {
+                showResult('Error: CardioMobileDemo not found. Check console.', 'error');
+            }
+        }
+        
+        function checkAccess() {
+            if (typeof CardioMobileDemo !== 'undefined') {
+                const hasAccess = CardioMobileDemo.checkAccess();
+                if (hasAccess) {
+                    showResult('✅ User has access (modal will not appear)', 'success');
+                } else {
+                    showResult('❌ No access (modal will appear after 5 seconds)', 'error');
+                }
+                console.log('🔍 Access check:', hasAccess);
+            } else {
+                showResult('Error: CardioMobileDemo not found. Check console.', 'error');
+            }
+        }
+        
+        function grantAccess() {
+            if (typeof CardioMobileDemo !== 'undefined') {
+                CardioMobileDemo.grantPaidAccess();
+                showResult('👑 Paid access granted! Modal dismissed.', 'success');
+                console.log('💰 Paid access granted via test button');
+            } else {
+                showResult('Error: CardioMobileDemo not found. Check console.', 'error');
+            }
+        }
+        
+        function showResult(message, type) {
+            resultBox.innerHTML = `<div class="${type}-box"><strong>${message}</strong></div>`;
+        }
+        
+        // Initial check
+        console.log('🧪 Test page loaded');
+        console.log('📍 Current URL:', window.location.href);
+        console.log('⏰ Waiting for modal to appear in 5 seconds...');
+        console.log('💡 Check browser console (F12) for detailed logs');
+        
+        // Check if demo limiter is available
+        setTimeout(() => {
+            if (typeof CardioMobileDemo === 'undefined') {
+                showResult('⚠️ Warning: CardioMobileDemo object not found. Script may not have loaded.', 'error');
+                console.error('❌ CardioMobileDemo is not defined. Check js/demo-limiter.js');
+            } else {
+                console.log('✅ CardioMobileDemo object is available');
+            }
+        }, 100);
+    </script>
+</body>
+</html>

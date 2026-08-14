@@ -1,0 +1,44 @@
+/* ===== Why Choose Us Section ===== */
+
+.why__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+.why-card {
+  padding: 2rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-gray-200);
+  transition: all 0.3s ease;
+  background: var(--color-white);
+}
+
+.why-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-primary-light);
+}
+
+.why-card__icon {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.why-card__title {
+  font-size: 1.125rem;
+  margin-bottom: 0.6rem;
+  color: var(--color-secondary);
+}
+
+.why-card__desc {
+  color: var(--color-gray-500);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+
+@media (max-width: 480px) {
+  .why__grid {
+    grid-template-columns: 1fr;
+  }
+}

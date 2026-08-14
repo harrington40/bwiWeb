@@ -1,0 +1,17 @@
+{
+  "name": "cardiomobile-pro-template",
+  "version": "1.0.0",
+  "description": "Modern, professional website template for Mobile Echocardiogram and Sonography Services",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx http-server -p 8081 -o",
+    "dev": "npx live-server --port=8081"
+  },
+  "keywords": [
+    "echocardiogram",
+    "mobile-healthcare",
+    "cardiac-imaging"
+  ],
+  "author": "CardioMobile Pro Template",
+  "license": "ISC"
+}

@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | CardioMobile Pro</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="admin-body">
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-card">
+            <div class="login-header">
+                <i class="fas fa-shield-halved"></i>
+                <h2>CardioMobile Pro Admin</h2>
+                <p>Secure Access Portal</p>
+            </div>
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Username</label>
+                    <input type="text" id="username" placeholder="Enter username" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-lock"></i> Password</label>
+                    <input type="password" id="password" placeholder="Enter password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+                <p class="demo-hint">Demo: admin / admin123</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="adminDashboard" class="admin-dashboard" style="display: none;">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-heartbeat"></i>
+                <span>CardioMobile Pro</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-page="dashboard">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-page="appointments">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Appointments</span>
+                </a>
+                <a href="#" class="nav-item" data-page="patients">
+                    <i class="fas fa-user-injured"></i>
+                    <span>Patients</span>
+                </a>
+                <a href="#" class="nav-item" data-page="physicians">
+                    <i class="fas fa-user-md"></i>
+                    <span>Physicians</span>
+                </a>
+                <a href="#" class="nav-item" data-page="reminders">
+                    <i class="fas fa-bell"></i>
+                    <span>Reminders</span>
+                </a>
+                <a href="#" class="nav-item" data-page="reports">
+                    <i class="fas fa-file-medical-alt"></i>
+                    <span>Reports</span>
+                </a>
+                <a href="#" class="nav-item" data-page="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button id="logoutBtn" class="btn-logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Top Bar -->
+            <header class="admin-topbar">
+                <div class="topbar-left">
+                    <button class="sidebar-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 id="pageTitle">Dashboard</h1>
+                </div>
+                <div class="topbar-right">
+                    <div class="notification-icon">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </div>
+                    <div class="user-info">
+                        <span>Admin User</span>
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div id="dashboardPage" class="page-content active">
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h3 id="todayAppts">0</h3>
+                            <p>Today's Appointments</p>
+                            <span class="stat-trend up"><i class="fas fa-arrow-up"></i> 12% from yesterday</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h3 id="pendingAppts">0</h3>
+                            <p>Pending Appointments</p>
+                            <span class="stat-trend"><i class="fas fa-minus"></i> No change</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h3 id="activePhysicians">0</h3>
+                            <p>Active Physicians</p>
+                            <span class="stat-trend up"><i class="fas fa-arrow-up"></i> 2 new this month</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h3 id="monthlyRevenue">$0</h3>
+                            <p>Monthly Revenue</p>
+                            <span class="stat-trend up"><i class="fas fa-arrow-up"></i> 18% from last month</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Row -->
+                <div class="charts-row">
+                    <div class="chart-card">
+                        <h3><i class="fas fa-chart-bar"></i> Appointments Overview</h3>
+                        <canvas id="appointmentsChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3><i class="fas fa-pie-chart"></i> Service Distribution</h3>
+                        <canvas id="servicesChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Recent Appointments -->
+                <div class="data-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-calendar-alt"></i> Recent Appointments</h3>
+                        <button class="btn btn-sm btn-primary" onclick="showPage('appointments')">View All</button>
+                    </div>
+                    <div id="recentAppointments" class="data-table-container">
+                        <!-- Table will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Appointments Page -->
+            <div id="appointmentsPage" class="page-content">
+                <div class="page-header">
+                    <div>
+                        <h2>Appointments Management</h2>
+                        <p>Track and manage all patient appointments</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="openNewAppointmentModal()">
+                        <i class="fas fa-plus"></i> New Appointment
+                    </button>
+                </div>
+
+                <!-- Filters -->
+                <div class="filters-bar">
+                    <div class="filter-group">
+                        <label>Status:</label>
+                        <select id="statusFilter" onchange="filterAppointments()">
+                            <option value="all">All</option>
+                            <option value="pending">Pending</option>
+                            <option value="confirmed">Confirmed</option>
+                            <option value="completed">Completed</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Date Range:</label>
+                        <input type="date" id="startDate" onchange="filterAppointments()">
+                        <span>to</span>
+                        <input type="date" id="endDate" onchange="filterAppointments()">
+                    </div>
+                    <div class="filter-group">
+                        <label>Service:</label>
+                        <select id="serviceFilter" onchange="filterAppointments()">
+                            <option value="all">All Services</option>
+                            <option value="mobile-echo">Mobile Echo</option>
+                            <option value="video-consult">Video Consult</option>
+                            <option value="follow-up">Follow-up</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-secondary" onclick="resetFilters()">
+                        <i class="fas fa-redo"></i> Reset
+                    </button>
+                </div>
+
+                <!-- Appointments Table -->
+                <div class="data-card">
+                    <div id="appointmentsTable" class="data-table-container">
+                        <!-- Table populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Patients Page -->
+            <div id="patientsPage" class="page-content">
+                <div class="page-header">
+                    <div>
+                        <h2>Patient Management</h2>
+                        <p>View and manage patient records</p>
+                    </div>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="patientSearch" placeholder="Search patients..." onkeyup="searchPatients()">
+                    </div>
+                </div>
+                <div class="data-card">
+                    <div id="patientsTable" class="data-table-container">
+                        <!-- Table populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Physicians Page -->
+            <div id="physiciansPage" class="page-content">
+                <div class="page-header">
+                    <div>
+                        <h2>Referring Physicians</h2>
+                        <p>Manage physician relationships and referrals</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="openNewPhysicianModal()">
+                        <i class="fas fa-plus"></i> Add Physician
+                    </button>
+                </div>
+                <div class="data-card">
+                    <div id="physiciansTable" class="data-table-container">
+                        <!-- Table populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reminders Page -->
+            <div id="remindersPage" class="page-content">
+                <div class="page-header">
+                    <div>
+                        <h2>Appointment Reminders</h2>
+                        <p>Automated reminder management system</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="sendBulkReminders()">
+                        <i class="fas fa-paper-plane"></i> Send Bulk Reminders
+                    </button>
+                </div>
+
+                <!-- Reminder Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card-sm">
+                        <i class="fas fa-envelope" style="color: #667eea;"></i>
+                        <div>
+                            <h4 id="emailsSent">0</h4>
+                            <p>Emails Sent Today</p>
+                        </div>
+                    </div>
+                    <div class="stat-card-sm">
+                        <i class="fas fa-sms" style="color: #f5576c;"></i>
+                        <div>
+                            <h4 id="smsSent">0</h4>
+                            <p>SMS Sent Today</p>
+                        </div>
+                    </div>
+                    <div class="stat-card-sm">
+                        <i class="fas fa-check-circle" style="color: #43e97b;"></i>
+                        <div>
+                            <h4 id="confirmationRate">0%</h4>
+                            <p>Confirmation Rate</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reminder Schedule -->
+                <div class="data-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-calendar-check"></i> Upcoming Reminders</h3>
+                    </div>
+                    <div id="remindersSchedule" class="reminders-list">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Reminder Settings -->
+                <div class="data-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-cog"></i> Reminder Settings</h3>
+                    </div>
+                    <form id="reminderSettingsForm" class="settings-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" checked> Email Reminders
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" checked> SMS Reminders
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Send 24 hours before</label>
+                                <input type="checkbox" checked>
+                            </div>
+                            <div class="form-group">
+                                <label>Send 2 hours before</label>
+                                <input type="checkbox" checked>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Save Settings</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Reports Page -->
+            <div id="reportsPage" class="page-content">
+                <div class="page-header">
+                    <h2>Reports & Analytics</h2>
+                </div>
+                <div class="reports-grid">
+                    <div class="report-card">
+                        <i class="fas fa-file-pdf"></i>
+                        <h3>Monthly Report</h3>
+                        <p>Comprehensive monthly statistics</p>
+                        <button class="btn btn-outline">Generate</button>
+                    </div>
+                    <div class="report-card">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Revenue Report</h3>
+                        <p>Financial performance analysis</p>
+                        <button class="btn btn-outline">Generate</button>
+                    </div>
+                    <div class="report-card">
+                        <i class="fas fa-users"></i>
+                        <h3>Patient Demographics</h3>
+                        <p>Patient population breakdown</p>
+                        <button class="btn btn-outline">Generate</button>
+                    </div>
+                    <div class="report-card">
+                        <i class="fas fa-hospital"></i>
+                        <h3>Physician Referrals</h3>
+                        <p>Referral source analysis</p>
+                        <button class="btn btn-outline">Generate</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Page -->
+            <div id="settingsPage" class="page-content">
+                <div class="page-header">
+                    <h2>System Settings</h2>
+                </div>
+                <div class="settings-grid">
+                    <div class="data-card">
+                        <h3><i class="fas fa-building"></i> Practice Information</h3>
+                        <form class="settings-form">
+                            <div class="form-group">
+                                <label>Practice Name</label>
+                                <input type="text" value="CardioMobile Pro" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone</label>
+                                <input type="tel" placeholder="(904) 555-0100">
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" placeholder="admin@yourcompany.com">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Update</button>
+                        </form>
+                    </div>
+                    <div class="data-card">
+                        <h3><i class="fas fa-map-marked-alt"></i> Service Area</h3>
+                        <form class="settings-form">
+                            <div class="form-group">
+                                <label>Primary Zip Codes</label>
+                                <textarea placeholder="32202, 32204, 32205..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Maximum Travel Distance (miles)</label>
+                                <input type="number" value="50">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Update</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/admin.js"></script>
+    <script src="js/demo-limiter.js"></script>
+</body>
+</html>

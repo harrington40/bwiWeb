@@ -1,0 +1,153 @@
+/* ===== About Page ===== */
+
+.page-hero {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  color: var(--color-white);
+  padding: 4rem 0;
+  text-align: center;
+}
+
+.page-hero h1 {
+  color: var(--color-white);
+  margin-bottom: 0.75rem;
+}
+
+.page-hero p {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.125rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.about-page__grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.about-page__image-placeholder {
+  width: 100%;
+  aspect-ratio: 3/4;
+  max-width: 350px;
+  background: linear-gradient(135deg, var(--color-primary-light), var(--color-teal-light));
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  color: var(--color-primary);
+  font-size: 0.9375rem;
+  border: 2px dashed var(--color-primary);
+}
+
+.about-page__content h2 {
+  margin-bottom: 0.25rem;
+}
+
+.about-page__title-label {
+  color: var(--color-primary);
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.about-page__bio {
+  color: var(--color-gray-600);
+  line-height: 1.8;
+  font-size: 1.0625rem;
+  margin-bottom: 1.5rem;
+}
+
+.about-page__stats {
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.about-page__stat {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-off-white);
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--color-primary);
+}
+
+.about-page__stat strong {
+  font-size: 1.125rem;
+  color: var(--color-secondary);
+  font-family: var(--font-heading);
+}
+
+.about-page__stat span {
+  font-size: 0.8125rem;
+  color: var(--color-gray-500);
+}
+
+.about-page__section-title {
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.about-page__certs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  max-width: 900px;
+  margin: 2rem auto 0;
+}
+
+.about-page__cert-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background: var(--color-white);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-gray-200);
+  font-weight: 500;
+  color: var(--color-gray-700);
+}
+
+.about-page__mission {
+  max-width: 750px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.about-page__mission blockquote {
+  margin-top: 1.5rem;
+  padding: 2.5rem;
+  background: linear-gradient(135deg, var(--color-primary-light), var(--color-teal-light));
+  border-radius: var(--radius-lg);
+}
+
+.about-page__mission blockquote p {
+  font-size: 1.125rem;
+  font-style: italic;
+  color: var(--color-gray-700);
+  line-height: 1.8;
+  font-family: var(--font-heading);
+  margin-bottom: 1rem;
+}
+
+.about-page__mission blockquote footer {
+  font-weight: 600;
+  color: var(--color-primary);
+  font-style: normal;
+}
+
+@media (max-width: 768px) {
+  .about-page__grid {
+    grid-template-columns: 1fr;
+  }
+  .about-page__certs-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 480px) {
+  .about-page__certs-grid {
+    grid-template-columns: 1fr;
+  }
+}

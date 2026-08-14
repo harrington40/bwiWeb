@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Consultation | CardioMobile Pro</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/video-consultation.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <i class="fas fa-heartbeat"></i>
+                    <span>CardioMobile Pro</span>
+                </div>
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="index.html#services" class="nav-link">Services</a></li>
+                    <li><a href="scheduling.html" class="nav-link">Schedule</a></li>
+                    <li><a href="video-consultation.html" class="nav-link active">Video Consult</a></li>
+                    <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Video Consultation Section -->
+    <section class="video-hero">
+        <div class="container">
+            <h1><i class="fas fa-video"></i> Video Consultation</h1>
+            <p>Connect with our cardiac specialists from the comfort of your home</p>
+        </div>
+    </section>
+
+    <!-- Lobby Section (Before Call) -->
+    <section id="lobbySection" class="lobby-section">
+        <div class="container">
+            <div class="lobby-content">
+                <div class="lobby-left">
+                    <div class="preview-card">
+                        <h2><i class="fas fa-camera"></i> Video Preview</h2>
+                        <div class="video-preview">
+                            <video id="localPreview" autoplay muted playsinline></video>
+                            <div class="preview-overlay" id="previewOverlay">
+                                <i class="fas fa-video-slash"></i>
+                                <p>Camera Off</p>
+                            </div>
+                        </div>
+                        <div class="preview-controls">
+                            <button class="control-btn" id="toggleVideoBtn" onclick="toggleVideo()">
+                                <i class="fas fa-video"></i>
+                                <span>Camera On</span>
+                            </button>
+                            <button class="control-btn" id="toggleAudioBtn" onclick="toggleAudio()">
+                                <i class="fas fa-microphone"></i>
+                                <span>Mic On</span>
+                            </button>
+                        </div>
+                        <div class="device-settings">
+                            <div class="form-group">
+                                <label><i class="fas fa-video"></i> Camera</label>
+                                <select id="cameraSelect">
+                                    <option value="">Detecting cameras...</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-microphone"></i> Microphone</label>
+                                <select id="microphoneSelect">
+                                    <option value="">Detecting microphones...</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lobby-right">
+                    <div class="join-card">
+                        <h2><i class="fas fa-sign-in-alt"></i> Join Consultation</h2>
+                        <p>Enter your details to join the video consultation</p>
+                        
+                        <form id="joinForm" class="join-form">
+                            <div class="form-group">
+                                <label for="patientName">Your Name *</label>
+                                <input type="text" id="patientName" required placeholder="Enter your full name">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="appointmentId">Appointment ID *</label>
+                                <input type="text" id="appointmentId" required placeholder="e.g., ES-2026-12345">
+                                <small>Check your confirmation email for the appointment ID</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="consentCheck" required>
+                                    <span>I consent to this video consultation being recorded for medical records</span>
+                                </label>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-large">
+                                <i class="fas fa-video"></i> Join Consultation
+                            </button>
+                        </form>
+
+                        <div class="connection-status" id="connectionStatus">
+                            <div class="status-item">
+                                <i class="fas fa-wifi"></i>
+                                <span>Connection: <strong id="connectionQuality">Checking...</strong></span>
+                            </div>
+                            <div class="status-item">
+                                <i class="fas fa-clock"></i>
+                                <span>Wait Time: <strong id="waitTime">--</strong></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h3><i class="fas fa-info-circle"></i> Before You Join</h3>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Ensure you have a stable internet connection</li>
+                            <li><i class="fas fa-check"></i> Test your camera and microphone</li>
+                            <li><i class="fas fa-check"></i> Find a quiet, well-lit space</li>
+                            <li><i class="fas fa-check"></i> Have your medical records ready if needed</li>
+                            <li><i class="fas fa-check"></i> Browser compatibility: Chrome, Firefox, Safari, Edge</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Call Section (During Call) -->
+    <section id="callSection" class="call-section" style="display: none;">
+        <div class="video-container">
+            <!-- Remote Video (Doctor) -->
+            <div class="remote-video-wrapper">
+                <video id="remoteVideo" autoplay playsinline></video>
+                <div class="remote-info">
+                    <i class="fas fa-user-md"></i>
+                    <span id="remoteName">Dr. Waiting...</span>
+                </div>
+                <div class="connection-indicator" id="connectionIndicator">
+                    <i class="fas fa-wifi"></i>
+                    <span>Excellent</span>
+                </div>
+            </div>
+
+            <!-- Local Video (Patient) -->
+            <div class="local-video-wrapper" id="localVideoWrapper">
+                <video id="localVideo" autoplay muted playsinline></video>
+                <div class="local-label">You</div>
+            </div>
+
+            <!-- Waiting Overlay -->
+            <div class="waiting-overlay" id="waitingOverlay">
+                <div class="waiting-content">
+                    <div class="waiting-spinner"></div>
+                    <h2>Waiting for Doctor...</h2>
+                    <p>Please wait while we connect you with the specialist</p>
+                    <div class="waiting-timer" id="waitingTimer">00:00</div>
+                </div>
+            </div>
+
+            <!-- Call Controls -->
+            <div class="call-controls">
+                <div class="control-group">
+                    <button class="control-btn large" id="callToggleAudio" onclick="toggleCallAudio()">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                    <button class="control-btn large" id="callToggleVideo" onclick="toggleCallVideo()">
+                        <i class="fas fa-video"></i>
+                    </button>
+                    <button class="control-btn large" onclick="toggleScreenShare()">
+                        <i class="fas fa-desktop"></i>
+                    </button>
+                    <button class="control-btn large danger" onclick="endCall()">
+                        <i class="fas fa-phone-slash"></i>
+                    </button>
+                </div>
+                
+                <div class="call-info">
+                    <div class="call-timer" id="callTimer">00:00</div>
+                    <div class="participant-count">
+                        <i class="fas fa-users"></i>
+                        <span id="participantCount">2</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Panel -->
+            <div class="chat-panel" id="chatPanel">
+                <div class="chat-header">
+                    <h3><i class="fas fa-comments"></i> Chat</h3>
+                    <button class="close-chat" onclick="toggleChat()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="chat-messages" id="chatMessages">
+                    <div class="chat-message system">
+                        <p>Consultation started. You can send messages during the call.</p>
+                    </div>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" id="chatInput" placeholder="Type a message..." onkeypress="handleChatKeyPress(event)">
+                    <button onclick="sendChatMessage()">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+
+            <button class="toggle-chat-btn" onclick="toggleChat()">
+                <i class="fas fa-comments"></i>
+                <span class="chat-badge" id="chatBadge" style="display: none;">0</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Call Ended Section -->
+    <section id="endedSection" class="ended-section" style="display: none;">
+        <div class="container">
+            <div class="ended-card">
+                <div class="ended-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2>Consultation Completed</h2>
+                <p>Thank you for using CardioMobile Pro's video consultation service</p>
+                
+                <div class="call-summary">
+                    <h3>Call Summary</h3>
+                    <div class="summary-item">
+                        <span>Duration:</span>
+                        <strong id="finalDuration">--</strong>
+                    </div>
+                    <div class="summary-item">
+                        <span>Specialist:</span>
+                        <strong id="finalDoctorName">--</strong>
+                    </div>
+                    <div class="summary-item">
+                        <span>Date:</span>
+                        <strong id="finalDate">--</strong>
+                    </div>
+                </div>
+
+                <div class="feedback-section">
+                    <h3><i class="fas fa-star"></i> Rate Your Experience</h3>
+                    <div class="star-rating" id="starRating">
+                        <i class="far fa-star" data-rating="1"></i>
+                        <i class="far fa-star" data-rating="2"></i>
+                        <i class="far fa-star" data-rating="3"></i>
+                        <i class="far fa-star" data-rating="4"></i>
+                        <i class="far fa-star" data-rating="5"></i>
+                    </div>
+                    <textarea id="feedbackText" placeholder="Share your feedback (optional)..." rows="4"></textarea>
+                    <button onclick="submitFeedback()" class="btn btn-secondary">
+                        <i class="fas fa-paper-plane"></i> Submit Feedback
+                    </button>
+                </div>
+
+                <div class="next-steps">
+                    <h3><i class="fas fa-clipboard-list"></i> Next Steps</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> Check your email for consultation notes</li>
+                        <li><i class="fas fa-file-medical"></i> Results will be available in 1-2 business days</li>
+                        <li><i class="fas fa-calendar"></i> Schedule follow-up if recommended</li>
+                    </ul>
+                </div>
+
+                <div class="action-buttons">
+                    <a href="scheduling.html" class="btn btn-secondary">
+                        <i class="fas fa-calendar-plus"></i> Schedule Follow-up
+                    </a>
+                    <a href="index.html" class="btn btn-primary">
+                        <i class="fas fa-home"></i> Back to Home
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-heartbeat"></i>
+                        <span>CardioMobile Pro</span>
+                    </div>
+                    <p>Premier Mobile Echocardiogram Services</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 CardioMobile Pro. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/webrtc.js"></script>
+    <script src="js/video-consultation.js"></script>
+    <script src="js/demo-limiter.js"></script>
+</body>
+</html>

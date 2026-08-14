@@ -1,0 +1,67 @@
+/* ===== How It Works Section ===== */
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  position: relative;
+}
+
+.step-card {
+  text-align: center;
+  padding: 2rem 1.5rem;
+  position: relative;
+  background: var(--color-white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-gray-200);
+}
+
+.step-card__number {
+  width: 56px;
+  height: 56px;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-teal));
+  color: var(--color-white);
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-family: var(--font-heading);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.25rem;
+}
+
+.step-card__title {
+  font-size: 1.125rem;
+  margin-bottom: 0.75rem;
+  color: var(--color-secondary);
+}
+
+.step-card__desc {
+  color: var(--color-gray-500);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+
+.step-card__connector {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .step-card {
+    padding: 1.5rem;
+  }
+
+  .step-card__connector {
+    display: flex;
+    justify-content: center;
+    margin-top: 0.5rem;
+    transform: rotate(90deg);
+  }
+}
